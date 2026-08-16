@@ -20,11 +20,14 @@ today/week/month stats, and three reminder styles.
 
 - [Omarchy](https://omarchy.org/) (the plugin runs inside `omarchy-shell`).
 
+No external dependencies — it uses only Quickshell and the Omarchy UI kit
+(`qs.Commons`), which ship with Omarchy itself.
+
 ## Install
 
 ```bash
 mkdir -p ~/.config/omarchy/plugins
-git clone https://github.com/<your-username>/omarchy-pomodoro.git \
+git clone https://github.com/GengCen-Qin/omarchy-pomodoro.git \
   ~/.config/omarchy/plugins/lucas.pomodoro
 ```
 
@@ -41,6 +44,16 @@ later with `omarchy bar move lucas.pomodoro --section right`.
 > directory and update `id` in `manifest.json`, plus every `moduleName`,
 > `ipcTarget`, and `serviceFor("lucas.pomodoro")` reference in `Service.qml`,
 > `BarWidget.qml`, and `Panel.qml`.
+
+## Uninstall
+
+```bash
+omarchy bar remove lucas.pomodoro
+rm -rf ~/.config/omarchy/plugins/lucas.pomodoro
+```
+
+Settings and stats are stored in `~/.local/state/omarchy/pomodoro.json`;
+delete that file too to wipe all data.
 
 ## Usage
 
