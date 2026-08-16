@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "lucas.pomodoro",
+  "name": "Pomodoro",
+  "version": "1.0.0",
+  "author": "lucas",
+  "description": "Pomodoro timer with stats and configurable reminders",
+  "kinds": [
+    "service",
+    "bar-widget"
+  ],
+  "keepLoaded": true,
+  "entryPoints": {
+    "service": "Service.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Pomodoro",
+    "description": "Pomodoro focus timer with break reminders and stats",
+    "category": "Time",
+    "allowMultiple": false
+  }
+}
