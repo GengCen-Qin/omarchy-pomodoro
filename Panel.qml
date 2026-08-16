@@ -156,7 +156,8 @@ Panel {
           spacing: Style.space(8)
 
           Button {
-            width: parent.width * 0.5 - Style.space(4)
+            id: primaryButton
+            width: (parent.width - Style.space(8) * 3 - Style.spacing.hairline) * 0.54
             text: root.primaryLabel
             fontFamily: root.contentFontFamily
             foreground: root.contentForeground
@@ -164,8 +165,21 @@ Panel {
             onClicked: root.primaryAction()
           }
 
+          Item {
+            width: Style.spacing.hairline
+            height: primaryButton.implicitHeight
+
+            Rectangle {
+              width: parent.width
+              height: parent.height - Style.space(10)
+              anchors.verticalCenter: parent.verticalCenter
+              radius: Style.spacing.hairline
+              color: Qt.rgba(root.contentForeground.r, root.contentForeground.g, root.contentForeground.b, 0.28)
+            }
+          }
+
           Button {
-            width: parent.width * 0.25 - Style.space(4)
+            width: (parent.width - Style.space(8) * 3 - Style.spacing.hairline) * 0.23
             text: "Break"
             fontFamily: root.contentFontFamily
             foreground: root.contentForeground
@@ -174,7 +188,7 @@ Panel {
           }
 
           Button {
-            width: parent.width * 0.25 - Style.space(4)
+            width: (parent.width - Style.space(8) * 3 - Style.spacing.hairline) * 0.23
             text: "Reset"
             fontFamily: root.contentFontFamily
             foreground: root.contentForeground
