@@ -130,6 +130,12 @@ Delete that file to reset everything.
 - `Model.js` — pure logic (time formatting, ISO week, stat bucketing).
 - `StepperRow.qml` — `− value +` control for durations.
 
+## Maintainer notes
+
+- **Install** — nothing special: `omarchy plugin add <repo-url> --enable` works out of the box; the plugin is a plain git checkout.
+- **Permissions** — runs unsandboxed inside `omarchy-shell` like every plugin; it never runs shell commands, never touches the network, and never modifies user config. The only file it writes is its own state file `~/.local/state/omarchy/pomodoro.json`.
+- **Dependencies** — none beyond Omarchy itself (Quickshell + `qs.Commons`).
+
 ## License
 
 [MIT](LICENSE)
