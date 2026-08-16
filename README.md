@@ -26,19 +26,22 @@ No external dependencies — it uses only Quickshell and the Omarchy UI kit
 ## Install
 
 ```bash
-mkdir -p ~/.config/omarchy/plugins
-git clone https://github.com/GengCen-Qin/omarchy-pomodoro.git \
-  ~/.config/omarchy/plugins/lucas.pomodoro
+omarchy plugin add https://github.com/GengCen-Qin/omarchy-pomodoro.git --enable --yes
 ```
 
-Then add it to the bar:
+This clones the repo into `~/.config/omarchy/plugins/lucas.pomodoro/` (named by
+the manifest id), validates it, and enables the plugin. The bar widget appears
+immediately; move it later with
+`omarchy bar move lucas.pomodoro --section right`.
+
+> `--enable` turns it on right away. Omit it (and `--yes`) to install disabled
+> and review the code first, then run `omarchy plugin enable lucas.pomodoro`.
+
+To update to the latest version later:
 
 ```bash
-omarchy bar put lucas.pomodoro --section center
+omarchy plugin update lucas.pomodoro
 ```
-
-The shell hot-reloads on save, so the tomato appears immediately. Move it
-later with `omarchy bar move lucas.pomodoro --section right`.
 
 > The plugin id is `lucas.pomodoro`. To use a different id, rename the
 > directory and update `id` in `manifest.json`, plus every `moduleName`,
@@ -48,12 +51,14 @@ later with `omarchy bar move lucas.pomodoro --section right`.
 ## Uninstall
 
 ```bash
-omarchy bar remove lucas.pomodoro
-rm -rf ~/.config/omarchy/plugins/lucas.pomodoro
+omarchy plugin remove lucas.pomodoro
 ```
 
-Settings and stats are stored in `~/.local/state/omarchy/pomodoro.json`;
-delete that file too to wipe all data.
+This removes the plugin from the bar and deletes the checkout. Settings and
+stats are stored in `~/.local/state/omarchy/pomodoro.json`; delete that file
+too to wipe all data.
+
+To keep the files but stop it running, use `omarchy plugin disable lucas.pomodoro`.
 
 ## Usage
 
